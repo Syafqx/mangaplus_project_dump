@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/python3.12
+
+import ap
+
+print(ap.ggr())

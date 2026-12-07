@@ -1,0 +1,75 @@
+#!/data/data/com.termux/files/usr/bin/python3.12
+
+import sys
+import requests
+import os
+
+# /ajax/v2/episode/list/19326
+hiani = 'https://hianime.to'
+mega  = 'https://megacloud.tv'
+
+anime_url = sys.argv[1]
+anime_id  = ''
+
+headers = {
+  'sec-ch-ua-platform': '"Android"',
+  'x-requested-with': 'XMLHttpRequest',
+  'user-agent': 'Mozilla/5.0 (Linux; Android 13; K) AppleWebKit/510.74 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/510.74',
+  'accept': '*/*',
+  'sec-ch-ua': '"Google Chrome";v="122", "Chromium";v="122", "Not_A Brand";v="21"',
+  'sec-ch-ua-mobile': '?1',
+  'sec-fetch-site': 'same-origin',
+  'sec-fetch-mode': 'cors',
+  'sec-fetch-dest': 'empty',
+  'referer': anime_url,
+  'accept-encoding': 'gzip, deflate, br, zstd',
+  'accept-language': 'en-GB,en;q=0.9'
+}
+
+
+if not anime_url.__contains__('hianime.to/'):
+  print('invalid link')
+  exit()
+
+if anime_url.__contains__('/watch/'):
+  anime_id = anime_url[anime_url.find('/watch/')+7:]
+else:
+  anime_id = anime_url[anime_url.find('.to/')+4:]
+
+if anime_url.__contains__('?ep='):
+  anime_id = anime_id[:anime_id.find('?ep=')]
+
+idLen = anime_id.rfind('-')
+link = hiani+'/ajax/v2/episode/list/'+anime_id[idLen+1:]
+print('requesting '+link)
+episode_list = requests.get(link)#, headers=headers)
+print('processing the received data...')
+"""
+with open('dkeiwcjgjwozkfrowocjfj.zstd','wb') as f:
+  f.write(episode_list.content)
+  f.close()
+os.system('zstd -d dkeiwcjgjwozkfrowocjfj.zstd')
+episode_list = open('dkeiwcjgjwozkfrowocjfj').read()
+"""
+##episode_list = open('../debug/episode-list').read()
+
+episode_list = episode_list.content.decode()
+episode_list = episode_list.split('\\n')
+
+
+anime_urls = []
+data_ids   = []
+for i in episode_list:
+  if i.__contains__('href='):
+    begin = i.find('href=')+7
+    last  = i.find('\\">', begin)
+    anime_urls.append(hiani+i[begin:last])
+
+    begin = i.find('data-id=')+10
+    last  = i.find('\\"', begin)
+    data_ids.append(i[begin:last])
+
+for i in range(len(anime_urls)):
+  print(anime_urls[i])
+  print(data_ids[i])
+  print()

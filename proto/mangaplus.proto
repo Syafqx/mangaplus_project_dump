@@ -1,0 +1,738 @@
+syntax = 'proto3';
+
+message AdNetworkList {
+  repeated AdNetwork adNetworks = 1;
+}
+
+message AdRewardNetworkList {
+  repeated AdNetwork adNetworks = 1;
+  string token = 2;
+  uint32 rewardViewCount = 3;
+}
+
+message AdNetwork {
+  AdNetwork.Facebook facebook = 1;
+  AdNetwork.Admob admob = 2;
+  AdNetwork.Mopub mopub = 3;
+  AdNetwork.Adsense adsense = 4;
+  AdNetwork.Applovin applovin = 5;
+  AdNetwork.ApplovinMax applovinmax = 6;
+  message Facebook {
+    string placementID = 1;
+  }
+  message Admob {
+    string unitID = 1;
+  }
+  message Adsense {
+    string unitID = 1;
+    string location = 2;
+  }
+  message Applovin {
+    string unitID = 1;
+  }
+  message Mopub {
+    string unitID = 1;
+  }
+  message ApplovinMax {
+    string unitID = 1;
+    int32 type = 2;
+    string amazonAppId = 3;
+    string amazonAdUnitId = 4;
+  }
+  message AdType {
+  }
+}
+
+message Banner {
+  string imageUrl = 1;
+  TransitionAction action = 2;
+  uint32 id = 3;
+  uint32 width = 4;
+  uint32 height = 5;
+}
+
+message Chapter {
+  uint32 titleId = 1;
+  uint32 chapterId = 2;
+  string name = 3;
+  string subTitle = 4;
+  string thumbnailUrl = 5;
+  uint32 startTimeStamp = 6;
+  uint32 endTimeStamp = 7;
+  bool alreadyViewed = 8;
+  bool viewedForFree = 11;
+  bool isVerticalOnly = 9;
+  uint32 chapterTicketEndtime = 10;
+  bool isHorizontalOnly = 12;
+  uint32 viewCount = 13;
+  uint32 commentCount = 14;
+}
+
+message Comment {
+  uint32 id = 1;
+  uint32 index = 2;
+  string userName = 3;
+  string iconUrl = 4;
+  bool isMyComment = 6;
+  bool alreadyLiked = 7;
+  uint32 numberOfLikes = 9;
+  string body = 10;
+  uint32 created = 11;
+}
+
+message CommentIcon {
+  uint32 id = 1;
+  string imageUrl = 2;
+}
+
+message FreeViewDialogue {
+  int32 platform = 1;
+  string dialogueUrl = 2;
+  Banner publisherBanner = 3;
+}
+
+message FirstTimeFreePlatform {
+}
+
+message Feedback {
+  uint32 timeStamp = 1;
+  string body = 2;
+  int32 responseType = 3;
+  message ResponseType {
+  }
+}
+
+message Label {
+  int32 label = 1;
+  string description = 2;
+}
+
+message LabelCodes {
+}
+
+message Languages {
+  int32 defaultUiLanguage = 1;
+  int32 defaultContentLanguageOne = 2;
+  int32 defaultContentLanguageTwo = 3;
+  int32 defaultContentLanguageThree = 4;
+  repeated AvailableLanguages availableLanguages = 5;
+}
+
+message AvailableLanguages {
+  int32 language = 1;
+  uint32 titlesCount = 2;
+}
+
+message Language {
+}
+
+message MetaInfo {
+  string metaTitle = 1;
+  string metaDescription = 2;
+}
+
+message Page {
+  Page.MangaPage mangaPage = 1;
+  Page.BannerList bannerList = 2;
+  Page.BannerList insertBannerList = 5;
+  Page.LastPage lastPage = 3;
+  AdNetworkList advertisement = 4;
+  message MangaPage {
+    string imageUrl = 1;
+    uint32 width = 2;
+    uint32 height = 3;
+    int32 type = 4;
+    string encryptionKey = 5;
+  }
+  message LastPage {
+    Chapter currentChapter = 1;
+    Chapter nextChapter = 2;
+    repeated Comment topComments = 3;
+    bool isSubscribed = 4;
+    uint32 nextTimeStamp = 5;
+    int32 chapterType = 6;
+    AdNetworkList advertisement = 7;
+    Popup movieReward = 8;
+    repeated Banner banners = 9;
+    repeated Title ticketTitleList = 10;
+    Banner publisherBanner = 11;
+    UserTickets userTickets = 12;
+    bool isNextChapterReadByTicket = 13;
+    bool isNextChapterOneTimeFree = 14;
+    FreeViewDialogue freeViewDialogue = 15;
+    bool isNextChapterSubscription = 16;
+    AdRewardNetworkList advertisementReward = 17;
+  }
+  message BannerList {
+    string bannerTitle = 1;
+    repeated Banner banners = 2;
+  }
+  message ChapterType {
+  }
+  message PageType {
+  }
+}
+
+message Popup {
+  Popup.OSDefault osDefault = 1;
+  Popup.AppDefault appDefault = 2;
+  MovieReward movieReward = 3;
+  Popup.OneImage oneImage = 4;
+  uint32 popupId = 5;
+  message OSDefault {
+    string subject = 1;
+    string body = 2;
+    Popup.Button okButton = 3;
+    Popup.Button neutralButton = 4;
+    Popup.Button cancelButton = 5;
+    int32 language = 6;
+  }
+  message AppDefault {
+    string subject = 1;
+    string body = 2;
+    TransitionAction action = 3;
+    string imageUrl = 4;
+  }
+  message OneImage {
+    TransitionAction action = 1;
+    string imageUrl = 2;
+  }
+  message Button {
+    string text = 1;
+    TransitionAction action = 2;
+  }
+}
+
+message MovieReward {
+  string imageUrl = 1;
+  AdNetworkList advertisement = 2;
+}
+
+message PublisherNews {
+  uint32 id = 1;
+  uint32 publisherId = 2;
+  string publisherName = 3;
+  string subject = 4;
+  string body = 5;
+  uint32 publishedTimeStamp = 6;
+  TransitionAction action = 7;
+}
+
+message Questionnaire {
+  string description = 1;
+  repeated string selection = 2;
+  uint32 numberOfChoices = 3;
+  bool hideFreeform = 4;
+  string freeForm = 5;
+  bool canSkip = 6;
+}
+
+message ServiceAnnouncement {
+  string title = 1;
+  string body = 2;
+  int32 date = 3;
+  int32 id = 4;
+}
+
+message Sns {
+  string body = 1;
+  string url = 2;
+}
+
+message Subscription {
+  string planType = 1;
+  uint32 nextPaymentDate = 2;
+  bool isFreeTrial = 3;
+  bool isPendingDowngrade = 4;
+  bool isFirstTimeUser = 5;
+}
+
+message PlanType {
+  string plan = 1;
+  string description = 2;
+  string productId = 3;
+  IosSubscriptionOffer subscriptionOffer = 4;
+  repeated AndroidSubscriptionOfferTags androidOfferTags = 5;
+}
+
+message IosSubscriptionOffer {
+  int32 offerType = 1;
+  string signature = 2;
+  string appleKey = 3;
+  string nonce = 4;
+  string timestamp = 5;
+  string identifier = 6;
+  message OfferType {
+  }
+}
+
+message AndroidSubscriptionOfferTags {
+  string tag = 1;
+}
+
+message Tag {
+  string tag = 1;
+  string slug = 2;
+}
+
+message Title {
+  uint32 titleId = 1;
+  string name = 2;
+  string author = 3;
+  string portraitImageUrl = 4;
+  string landscapeImageUrl = 5;
+  uint32 viewCount = 6;
+  int32 language = 7;
+  int32 titleUpdateStatus = 8;
+}
+
+message TitleUpdateStatus {
+}
+
+message UpdatedTitle {
+  Title title = 1;
+  uint32 chapterId = 2;
+  string chapterName = 3;
+  string chapterSubTitle = 4;
+  bool isLatest = 5;
+  bool isVerticalOnly = 6;
+  bool isHorizontalOnly = 7;
+}
+
+message TitleUpdated {
+  Title title = 1;
+  string updatedTitleTimestamp = 2;
+}
+
+message FreeTitle {
+  Title title = 1;
+  string updatedTitleTimestamp = 2;
+}
+
+message TicketTitles {
+  Title title = 1;
+  uint32 firstTicketChapter = 2;
+  uint32 lastTicketChapter = 3;
+}
+
+message SubscribableTitle {
+  Title title = 1;
+  bool isLatest = 2;
+  bool isSubscribed = 3;
+}
+
+message ComingSoonTitle {
+  Title title = 1;
+  string nextChapterName = 2;
+  uint32 nextChapterStartTimestamp = 3;
+}
+
+message TitleHighlight {
+  Title title = 1;
+  uint32 chapterId = 2;
+  repeated string pageUrlList = 3;
+  uint32 pageHight = 4;
+  uint32 pageWidth = 5;
+  bool isVerticalOnly = 6;
+  bool isHorizontalOnly = 7;
+}
+
+message TitleList {
+  string listName = 1;
+  repeated Title featuredTitles = 2;
+}
+
+message AllTitlesGroup {
+  string theTitle = 1;
+  repeated Title titles = 2;
+  repeated Tag tags = 3;
+  Label label = 4;
+  uint32 nextChapterStartTimestamp = 5;
+}
+
+message TitleRankingGroup {
+  uint32 originalTitleId = 1;
+  repeated Title titles = 2;
+  uint32 score = 3;
+}
+
+message TitleUpdatedGroup {
+  uint32 updatedTitleTimestamp = 1;
+  repeated AllTitlesGroup latestTitle = 2;
+}
+
+message LabeledTitlesGroup {
+  string theTitle = 1;
+  repeated Title titles = 2;
+}
+
+message TitleSubscriptionGroup {
+  string plan = 1;
+  repeated Title titles = 2;
+}
+
+message TransitionAction {
+  int32 method = 1;
+  string url = 2;
+  message PresentationMethod {
+  }
+}
+
+message UpdatedTitleGroup {
+  string groupName = 1;
+  repeated UpdatedTitle titles = 2;
+}
+
+message UpdatedTitleV2Group {
+  string groupName = 1;
+  uint32 groupNameDays = 3;
+  repeated OriginalTitleGroup titleGroups = 2;
+}
+
+message OriginalTitleGroup {
+  string theTitle = 1;
+  string chapterNumber = 2;
+  repeated UpdatedTitle titles = 3;
+  uint32 viewCount = 4;
+  int32 titleUpdateStatus = 5;
+  uint32 chapterStartTime = 6;
+}
+
+message UserTickets {
+  uint32 currentTickets = 1;
+  uint32 nextTicketTimestamp = 2;
+}
+
+message AllFreeTitlesView {
+  repeated FreeTitle FreeTitles = 1;
+}
+
+message AllTicketTitlesView {
+  repeated TicketTitles ticketTitle = 1;
+}
+
+message AllTitlesView {
+  repeated Title titles = 1;
+}
+
+message AllTitlesViewV2 {
+  repeated AllTitlesGroup AllTitlesGroup = 1;
+}
+
+message CommentListView {
+  repeated Comment comments = 1;
+  bool ifSetUserName = 2;
+  CommentListView.TitleDetailComment titleDetailComment = 3;
+  message TitleDetailComment {
+    uint32 titleId = 1;
+    string titleName = 2;
+    string chapterName = 3;
+    string credit = 4;
+  }
+}
+
+message FeaturedTitlesView {
+  Banner mainBanner = 1;
+  Banner subBanner_1 = 2;
+  Banner subBanner_2 = 3;
+  repeated FeaturedTitlesView.Contents contents = 4;
+  message Contents {
+    Banner banner = 1;
+    TitleList titleList = 2;
+  }
+}
+
+message FeaturedTitlesViewV2 {
+  repeated Banner topSearchBanners = 1;
+  repeated FeaturedTitlesViewV2.Contents contents = 2;
+  message Contents {
+    Banner banner = 1;
+    TitleList titleList = 2;
+    repeated TitleRankingGroup rankedTitles = 3;
+  }
+}
+
+message FeedbackView {
+  repeated Feedback feedbackList = 1;
+}
+
+message HistoryView {
+  repeated Banner historyBanners = 1;
+  repeated Title viewHistory = 2;
+}
+
+message HomeViewV3 {
+  repeated Banner topBanners = 1;
+  repeated UpdatedTitleV2Group groups = 2;
+  Popup popup = 9;
+  bool displayTrackingPopup = 10;
+  Subscription userSubscription = 11;
+  repeated ServiceAnnouncement serviceAnnouncements = 12;
+}
+
+message InitialViewV2 {
+  bool gdprAgreementRequired = 1;
+  repeated AvailableLanguages availableLanguages = 2;
+}
+
+message LabeledView {
+  Label Label = 1;
+  repeated LabeledTitlesGroup LabeledTitlesGroup = 2;
+}
+
+message MangaViewer {
+  repeated Page pages = 1;
+  uint32 chapterId = 2;
+  repeated Chapter chapters = 3;
+  Sns sns = 4;
+  string titleName = 5;
+  string chapterName = 6;
+  uint32 numberOfComments = 7;
+  bool isVerticalOnly = 8;
+  uint32 titleId = 9;
+  bool startFromRight = 10;
+  string regionCode = 11;
+  bool isHorizontalOnly = 12;
+  Subscription userSubscription = 13;
+  string planType = 14;
+  string titleLanguage = 15;
+  Popup ratingPopup = 16;
+  Title title = 18;
+  repeated MangaViewer.TitleAvailableLanguages titleAvailableLanguages = 17;
+  message TitleAvailableLanguages {
+    uint32 titleId = 1;
+    int32 language = 2;
+    bool isNew = 3;
+  }
+}
+
+message ProfileSettingsView {
+  repeated CommentIcon iconList = 1;
+  string userName = 2;
+  CommentIcon myIcon = 3;
+}
+
+message PublisherNewsListView {
+  uint32 publisherId = 1;
+  string publisherName = 2;
+  Banner banner = 3;
+  repeated PublisherNews newsList = 4;
+}
+
+message PushTokenView {
+  string token = 1;
+  uint32 tokenTimeStamp = 2;
+}
+
+message QuestionnaireView {
+  bool isAnswered = 1;
+  string subject = 2;
+  repeated Questionnaire questions = 3;
+  int32 language = 4;
+}
+
+message RegistrationData {
+  string deviceSecret = 1;
+}
+
+message SearchView {
+  repeated Banner topSearchBanners = 1;
+  repeated Tag allTags = 2;
+  repeated AllTitlesGroup allTitlesGroup = 3;
+  repeated SearchView.Contents contents = 5;
+  message Contents {
+    Banner banner = 1;
+    TitleList titleList = 2;
+    repeated TitleRankingGroup rankedTitles = 3;
+    repeated Label allLabels = 4;
+  }
+}
+
+message ServiceAnnouncementsView {
+  repeated ServiceAnnouncement serviceAnnouncements = 1;
+}
+
+message SettingsView {
+  CommentIcon myIcon = 1;
+  string userName = 2;
+  bool noticeOfNewsAndEvents = 3;
+  bool noticeOfUpdatesOfSubscribedTitles = 4;
+  uint32 englishTitlesCount = 5;
+  uint32 spanishTitlesCount = 6;
+}
+
+message SettingsViewV2 {
+  CommentIcon myIcon = 1;
+  string userName = 2;
+  bool noticeOfNewsAndEvents = 3;
+  bool noticeOfUpdatesOfSubscribedTitles = 4;
+  repeated AvailableLanguages availableLanguages = 5;
+  Subscription userSubscription = 6;
+}
+
+message SubscribedTitlesView {
+  repeated Title titles = 1;
+  repeated Banner historyBanners = 2;
+  repeated Title viewHistory = 3;
+}
+
+message SubscriptionView {
+  Subscription userSubscription = 1;
+  repeated PlanType planTypes = 2;
+  repeated TitleSubscriptionGroup subscriptionTitles = 3;
+  bool userHasUsedTrial = 4;
+}
+
+message TitleDetailView {
+  Title title = 1;
+  string titleImageUrl = 2;
+  string overview = 3;
+  string backgroundImageUrl = 4;
+  uint32 nextTimeStamp = 5;
+  int32 updateTiming = 6;
+  string viewingPeriodDescription = 7;
+  string nonAppearanceInfo = 8;
+  repeated Chapter firstChapterList = 9;
+  repeated Chapter lastChapterList = 10;
+  repeated TitleDetailView.ChapterGroup chapterListGroup = 28;
+  repeated Banner banners = 11;
+  repeated Title recommendedTitleList = 12;
+  Sns sns = 13;
+  bool isSimulReleased = 14;
+  bool isSubscribed = 15;
+  int32 rating = 16;
+  bool chaptersDescending = 17;
+  uint32 numberOfViews = 18;
+  repeated TitleDetailView.PublisherItem publisherItems = 19;
+  repeated Banner titleBanners = 20;
+  UserTickets userTickets = 21;
+  repeated Chapter ticketChapterList = 22;
+  repeated Title ticketTitleList = 23;
+  bool hasChaptersBetween = 24;
+  Banner publisherBanner = 25;
+  AdNetworkList advertisement = 26;
+  FreeViewDialogue freeViewDialogue = 29;
+  string regionCode = 30;
+  repeated TitleDetailView.TitleLanguages titleLanguages = 27;
+  repeated Tag tags = 31;
+  TitleDetailView.TitleLabels titleLabels = 32;
+  Subscription userSubscription = 33;
+  Label label = 34;
+  bool isFirstTimeFree = 35;
+  MetaInfo metaInfo = 36;
+  Popup ratingPopup = 37;
+  message TitleLabels {
+    int32 releaseSchedule = 1;
+    bool isSimulpub = 2;
+    string planType = 3;
+  }
+  message ReleaseSchedule {
+  }
+  message UpdateTiming {
+  }
+  message Rating {
+  }
+  message PublisherItem {
+    Banner banner = 1;
+    PublisherNews publisherNews = 2;
+  }
+  message TitleLanguages {
+    uint32 titleId = 1;
+    int32 language = 2;
+  }
+  message ChapterGroup {
+    string chapterNumbers = 1;
+    repeated Chapter firstChapterList = 2;
+    repeated Chapter midChapterList = 3;
+    repeated Chapter lastChapterList = 4;
+  }
+}
+
+message TitleRankingView {
+  repeated Title titles = 1;
+}
+
+message TitleRankingViewV2 {
+  repeated Banner rankingBanners = 1;
+  uint32 updatedTimeStamp = 2;
+  repeated TitleRankingGroup rankedTitles = 3;
+}
+
+message TitleUpdatedView {
+  repeated TitleUpdated latestTitle = 1;
+}
+
+message TitleUpdatedViewV2 {
+  repeated TitleUpdatedGroup TitleUpdatedGroup = 1;
+}
+
+message UpdateProfileResultView {
+  int32 result = 1;
+  message Result {
+  }
+}
+
+message UpdatedTitleListView {
+  repeated UpdatedTitleGroup groups = 1;
+}
+
+message ErrorResult {
+  int32 action = 1;
+  Popup.OSDefault englishPopup = 2;
+  Popup.OSDefault spanishPopup = 3;
+  repeated Popup.OSDefault popups = 5;
+  string debugInfo = 4;
+  message Action {
+  }
+}
+
+message Response {
+  SuccessResult success = 1;
+  ErrorResult error = 2;
+}
+
+message SuccessResult {
+  bool isFeaturedUpdated = 1;
+  RegistrationData registerationData = 2;
+  HomeViewV3 homeViewV3 = 24;
+  UpdatedTitleListView updatedTitleListView = 22;
+  FeaturedTitlesView featuredTitlesView = 4;
+  FeaturedTitlesViewV2 featuredTitlesViewV2 = 39;
+  AllTitlesView allTitlesView = 5;
+  AllTitlesViewV2 allTitlesViewV2 = 25;
+  TitleRankingView titleRankingView = 6;
+  SubscribedTitlesView subscribedTitlesView = 7;
+  TitleDetailView titleDetailView = 8;
+  CommentListView commentListView = 9;
+  MangaViewer mangaViewer = 10;
+  WebHomeViewV4 webHomeViewV4 = 38;
+  SettingsViewV2 settingsViewV2 = 26;
+  ProfileSettingsView profileSettingsView = 13;
+  UpdateProfileResultView updateProfileResultView = 14;
+  ServiceAnnouncementsView serviceAnnouncementsView = 15;
+  InitialViewV2 initialViewV2 = 28;
+  FeedbackView feedbackView = 17;
+  PublisherNewsListView publisherNewsListView = 18;
+  QuestionnaireView questionnaireView = 19;
+  TitleUpdatedView titleUpdatedView = 20;
+  TitleUpdatedViewV2 titleListViewV2 = 27;
+  AllTicketTitlesView allTicketTitlesView = 23;
+  PushTokenView pushTokenView = 32;
+  AllFreeTitlesView allFreeTitlesView = 33;
+  LabeledView labeledView = 34;
+  SearchView searchView = 35;
+  SubscriptionView subscriptionView = 36;
+  TitleRankingViewV2 titleRankingViewV2 = 37;
+  HistoryView historyView = 40;
+  Languages languages = 29;
+}
+
+message WebHomeViewV4 {
+  repeated Banner topBanners = 1;
+  repeated UpdatedTitleV2Group groups = 2;
+  repeated TitleRankingGroup rankedTitles = 3;
+  Popup popup = 4;
+  repeated TitleList featuredTitleLists = 5;
+  repeated ServiceAnnouncement serviceAnnouncements = 6;
+}
+

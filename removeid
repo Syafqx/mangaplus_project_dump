@@ -1,0 +1,57 @@
+#!/data/data/com.termux/files/usr/bin/python3.12
+import os
+import sys
+
+def printc(text,color,end='\n'):
+  colors = {'grey'  : 90,
+            'red'   : 91,
+            'green' : 92,
+            'yellow': 93,
+            'purple': 94,
+            'pink'  : 95,
+            'cyan'  : 96}
+  print(f"\033[0{colors[color]}m{text}\033[0m",end=end)
+
+METHOD = ''
+if len(sys.argv)==2:
+  if sys.argv[1] == '--roshi':
+    METHOD = 'ROSHI'
+  else:
+    print('Invalid flag! Proceed with normal method? (Y/n)')
+    a = input()
+    if a=='n' or a=='N' or a=='no' or a=='No' or a=='NO' or a=='nO':
+      print('existing program...')
+      exit()
+    METHOD = 'NORMAL'
+elif len(sys.argv)>2:
+  print('received 2 arguments, this program only required one for flag. Aborting...')
+else:
+  METHOD = 'NORMAL'
+
+print('\nMETHOD : '+METHOD+'\n')
+
+files = os.listdir('./')
+for file in files:
+  if (not file.__contains__('.mp4')) and (not file.__contains__('.vtt')) and (not file.__contains__('.srt')):
+    printc(file,'red')
+    continue
+  
+  if METHOD=='NORMAL':
+    if (file.__contains__('.vtt') and file.__contains__('].')) or (file.__contains__('.srt') and file.__contains__('].')) or file.__contains__('].mp4'):
+      print(file[:file.find(' [')],end='')
+      printc(file[file.find(' ['):len(file)-4],'yellow','')
+      print(file[len(file)-4:])
+      new_name = file[:file.find(' [')]+file[len(file)-4:]
+      printc(new_name,'green')
+      os.rename(file,new_name)
+    else:
+      printc(file,'red')
+
+  elif METHOD=='ROSHI':
+    if file.__contains__(' ｜ '):
+      new_name = file[file.find(' ｜ ')+3:]
+      printc(file,'yellow')
+      printc(new_name,'green')
+      os.rename(file,new_name)
+    else:
+      printc(file,'red')

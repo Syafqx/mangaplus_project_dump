@@ -1,0 +1,5 @@
+hello() {
+  echo "yahoo";
+}
+
+hello;

@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Loop through all .srt files in the current directory
+for orig_file in *.srt; do
+    # Check if the file exists (in case there are no .srt files)
+    if [[ -f "$orig_file" ]]; then
+        # Generate the output file name
+        final_name="${orig_file%.srt}.vtt"
+
+        # Run ffmpeg to convert .srt to .vtt
+        ffmpeg -i "$orig_file" -c webvtt "$final_name"
+
+        # Check if the conversion was successful
+        if [[ $? -eq 0 ]]; then
+            # Delete the original file
+            rm "$orig_file"
+            echo "Converted and deleted: $orig_file -> $final_name"
+        else
+            echo "Conversion failed for: $orig_file"
+        fi
+        echo "Converted and deleted: $orig_file -> $final_name"
+    fi
+done

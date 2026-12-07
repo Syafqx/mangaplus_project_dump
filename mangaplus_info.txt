@@ -1,0 +1,145 @@
+######################### API details #########################
+api url    = https://jumpg-api.tokyo-cdn.com/api/
+assets url = https://jumpg-assets.tokyo-cdn.com/
+assets exp = https://jumpg-assets.tokyo-cdn.com/secure/title/123456/chapter/1234567/manga_page/high/12345678.webp
+https://jumpg-assets.tokyo-cdn.com/secure/title/title_id/chapter/chapter_id/manga_page/img_quality/img.webp
+
+user-agent for api okhttp/4.12.0
+user-agent for assets = Dalvik/2.1.0 (Linux; Android ver; Device name with build ver)
+
+salt         = 4Kin9vGg
+device_token = 16bit md5
+security_key = device_token+salt
+
+
+PUT
+register?
+device_token
+security_key
+os=android
+os_ver=30
+app_ver=170
+
+GET
+title_detailV3?
+title_id
+lang
+clang
+os
+os_ver
+app_ver
+secret
+
+manga_viewer?
+chapter_id
+split=yes/no
+img_quality=medium/high/ultra_high?super_high?
+ticket_reading=no
+free_reading=yes/no
+subscription_reading=no/yes
+viewer_mode=horizontal/vertical
+clang
+os
+os_ver
+app_ver
+secret
+
+title_list/all_v2?
+lang
+clang
+os
+os_ver
+app_ver
+secret
+
+
+######################## proto details ########################
+83 total functions
+79 functions contain decode
+101 decode function
+
+FUNCTION NAME           num. of decode
+--------------------------------------
+AdNetworkList                 1
+AdRewardNetworkList           1
+AdNetwork                     7
+Banner                        1
+Chapter                       1
+Comment                       1
+CommentIcon                   1
+FreeViewDialogue              1
+FirstTimeFreePlatform         0
+Feedback                      1
+Label                         1
+LabelCodes                    0
+Languages                     1
+AvailableLanguages            1
+Language                      0
+MetaInfo                      1
+Page                          4
+Popup                         5
+MovieReward                   1
+PublisherNews                 1
+Questionnaire                 1
+ServiceAnnouncement           1
+Sns                           1
+Subscription                  1
+PlanType                      1
+IosSubscriptionOffer          1
+AndroidSubscriptionOfferTags  1
+Tag                           1
+Title                         1
+TitleUpdateStatus             0
+UpdatedTitle                  1
+TitleUpdated                  1
+FreeTitle                     1
+TicketTitles                  1
+SubscribableTitle             1
+ComingSoonTitle               1
+TitleHighlight                1
+TitleList                     1
+AllTitlesGroup                1
+TitleRankingGroup             1
+TitleUpdatedGroup             1
+LabeledTitlesGroup            1
+TitleSubscriptionGroup        1
+TransitionAction              1
+UpdatedTitleGroup             1
+UpdatedTitleV2Group           1
+OriginalTitleGroup            1
+UserTickets                   1
+AllFreeTitlesView             1
+AllTicketTitlesView           1
+AllTitlesView                 1
+AllTitlesViewV2               1
+CommentListView               2
+FeaturedTitlesView            2
+FeaturedTitlesViewV2          2
+FeedbackView                  1
+HistoryView                   1
+HomeViewV3                    1
+InitialViewV2                 1
+LabeledView                   1
+MangaViewer                   2
+ProfileSettingsView           1
+PublisherNewsListView         1
+PushTokenView                 1
+QuestionnaireView             1
+RegistrationData              1
+SearchView                    2
+ServiceAnnouncementsView      1
+SettingsView                  1
+SettingsViewV2                1
+SubscribedTitlesView          1
+SubscriptionView              1
+TitleDetailView               5
+TitleRankingView              1
+TitleRankingViewV2            1
+TitleUpdatedView              1
+TitleUpdatedViewV2            1
+UpdateProfileResultView       1
+UpdatedTitleListView          1
+ErrorResult                   1
+Response                      1
+SuccessResult                 1
+WebHomeViewV4                 1

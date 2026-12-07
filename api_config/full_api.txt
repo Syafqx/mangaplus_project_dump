@@ -1,0 +1,31 @@
+addFavorited PUT title_list/bookmark title_id
+banComment DELETE comment comment_id
+deleteFavorited DELETE title_list/bookmark title_id
+deletePushToken DELETE push_token 
+getAdTapLog GET ad_tap_log chapter_id,token,type
+getAllTitles GET title_list/all_v2 
+getBannerTapLog GET banner_tap_log banner_id
+getComments GET comment chapter_id
+getFavorited GET title_list/bookmark 
+getFreeViewTitles GET title_list/free_titles 
+getHistory GET title_list/history lang,clang
+getMangaData GET manga_viewer chapter_id,split,img_quality,ticket_reading,free_reading,subscription_reading,viewer_mode,clang
+getPopupTapLog GET popup_tap_log popup_id
+getProfileIcons GET profile 
+getPublisherNewsList GET publisher_news_list publisher_id,lang
+getRankingV2 GET title_list/rankingV2 lang,type,clang
+getSearchTitles GET title_list/search lang,clang
+getSettings GET settings_v2 lang,viewer_mode,clang
+getSubscription GET subscription 
+getTicketTitles GET title_list/ticket_titles 
+getTitleDetail GET title_detailV3 title_id,lang,clang
+getUpdates GET home_v4 lang,viewer_mode,clang
+initApp GET init_v2 
+likeComment PUT comment_like comment_id
+postComment POST comment chapter_id,body
+postPushToken POST push_token push_token
+register PUT register device_token,security_key
+setSubscription PUT subscription purchase_data,signature
+setSubscriptionRestore PUT subscription_restore purchase_data,signature
+unlikeComment DELETE comment_like comment_id
+updateProfile POST profile icon_id,name

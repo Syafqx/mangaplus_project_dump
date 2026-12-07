@@ -1,0 +1,6 @@
+1.  make documentation, like.. please...
+2.  probably better to separate the module into different file instead of just 1
+3.  make new folder restructure
+    • test_data
+    • reverse_engineering (proto would go there)
+    • final_script

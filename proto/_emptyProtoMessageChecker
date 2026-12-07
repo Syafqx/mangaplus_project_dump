@@ -1,0 +1,15 @@
+p = open('./mangaplus.proto').readlines()
+
+emptyMessage = []
+count=0
+for i in range(len(p)):
+  if p[i].__contains__('message ') and p[i+1].__contains__('}'):
+    print('\033[091m'+p[i]+'\033[0m',end='')
+    count+=1
+    emptyMessage.append(p[i].strip('\n'))
+  else:
+    print(p[i],end='')
+
+print(f"\n\nThere's \033[093m{count}\033[0m empty message detected, which is:")
+for i in emptyMessage:
+  print('\033[091m'+i+'\033[0m')

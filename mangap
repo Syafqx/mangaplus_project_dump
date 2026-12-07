@@ -1,0 +1,42 @@
+#!/data/data/com.termux/files/usr/bin/python3.12
+
+import main
+import sys
+import os
+
+secret = main.getSecret()
+
+
+title_id = int(sys.argv[1])
+
+title_name,author,overview,chapter_ids,chapter_names = main.getTitleDetail(title_id,secret=secret)
+
+print('\n')
+print('Title   : '+title_name)
+print('Author  : '+author)
+print('Overview :\n'+overview)
+print()
+
+if len(sys.argv)==2:
+  for i in range(len(chapter_names)):
+    print(str(i+1)+' '+chapter_names[i])
+  exit()
+else:
+  _from    = int(sys.argv[2])-1  # 2
+  _to      = int(sys.argv[3])    # 4
+  
+
+
+if not os.listdir('./').__contains__(title_name):
+  os.makedirs(title_name)
+
+for i in range(_to-_from):
+  i = (i+1)+_from
+  
+  folder_name = str(i)+' '+chapter_names[i]
+  if not os.listdir('./'+title_name).__contains__(folder_name):
+    os.makedirs('./'+title_name+'/'+folder_name)
+  
+  chapter_name,links=main.getMangaData(chapter_ids[i],secret=secret)
+  
+  main.downloadImage(links,chapter_name,'./'+title_name+'/'+folder_name)

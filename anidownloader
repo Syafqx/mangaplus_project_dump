@@ -1,0 +1,9 @@
+#!/bin/bash
+
+wget -O "$3.vtt" "$1"
+if [[ " $@ " =~ " -n " ]]; then
+    echo "No splitting"
+    segment "$2" "$3.mp4"
+else
+    segment $(splitter "$2" 2) "$3.mp4"
+fi
